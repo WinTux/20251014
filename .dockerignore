@@ -1,0 +1,8 @@
+target/
+*.log
+*.tmp
+.idea/
+.git/
+.vscode/
+.gitignore
+.DS_Store

@@ -1,10 +1,14 @@
 package com.pepe.j20251014.Models;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-
+@Entity
+@Table(name = "producto")
 public class Producto {
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nombre;
@@ -16,7 +20,7 @@ public class Producto {
     private int cantidad;
 
     private LocalDateTime fechaCreacion;
-
+    @PrePersist
     protected void onCreate() {
         this.fechaCreacion = LocalDateTime.now();
     }

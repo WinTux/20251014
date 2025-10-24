@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    image: mi-app-springboot:0.1
+    deploy:
+      placement:
+        constraints:
+          - node.hostname != docker-desktop
+    ports:
+      - "9090:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/miapp
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: pass
+    networks:
+      - spring-net
+  db:
+    image: postgres:15
+    deploy:
+      placement:
+        constraints:
+          - node.labels.role == worker
+    environment:
+      POSTGRES_DB: miapp
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - spring-net
+networks:
+  spring-net:
+volumes:
+  postgres_data:
